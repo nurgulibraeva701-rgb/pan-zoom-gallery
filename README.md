@@ -1,4 +1,5 @@
 # Interactive Image Gallery
+https://nurgulibraeva701-rgb.github.io/pan-zoom-gallery/
 
 ## About the Project
 
