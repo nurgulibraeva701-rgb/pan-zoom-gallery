@@ -1,280 +1,287 @@
-# Zoomable Image Grid Gallery
+# Interactive Image Gallery
 
-An experimental, dependency-free image gallery built with plain HTML, CSS and JavaScript. Images sit on a 4×4 grid. You pan between tiles with smooth animated transitions, zoom the whole canvas, and expand a single image to full size.
+## About the Project
 
-> Original author: Giovanni Antonio
+This project is an interactive image gallery created using HTML, CSS, and JavaScript. It displays images in a 4×4 grid and allows users to navigate between images, select a picture, zoom in and out, and open an image in a larger view.
 
-## Table of contents
-
-1. [Screenshots](#screenshots)
-2. [Photo gallery](#photo-gallery)
-3. [Features](#features)
-4. [Project structure](#project-structure)
-5. [Getting started](#getting-started)
-6. [Controls](#controls)
-7. [How it works](#how-it-works)
-8. [Customization](#customization)
-9. [Known limitations](#known-limitations)
-10. [Browser support](#browser-support)
-11. [License and credits](#license-and-credits)
-
----
+The interface is designed with a dark background, smooth animations, and a minimalistic style to make the image browsing experience more enjoyable.
 
 ## Screenshots
 
-Put your screenshots in `docs/screenshots/` using the file names below, and they will appear here.
+### 1. Main Gallery
 
-| Overview (zoomed out, mini-map visible) | Tile selected after panning |
-| :---: | :---: |
-| ![Overview](docs/screenshots/01-overview.png) | ![Panning](docs/screenshots/02-selected-tile.png) |
+The main screen displays a grid of images. One image is selected by default, while the other images are slightly transparent.
 
-| Image expanded (full size) | Mini-map close-up |
-| :---: | :---: |
-| ![Expanded](docs/screenshots/03-expanded.png) | ![Mini-map](docs/screenshots/04-minimap.png) |
+<!-- Insert Screenshot of Main Gallery Here -->
 
-| Loading state |
-| :---: |
-| ![Loading](docs/screenshots/05-loading.png) |
+### 2. Image Selection
 
-Suggested captures:
+Users can click on another image in the grid to select it. The gallery smoothly moves to the selected image.
 
-1. `01-overview.png`: the page right after loading, with the dimmed grid and the mini-map.
-2. `02-selected-tile.png`: after clicking a tile or pressing an arrow key.
-3. `03-expanded.png`: after pressing `Enter`, with the **close** button visible.
-4. `04-minimap.png`: a close-up of the bottom-right mini-map.
-5. `05-loading.png`: the rotating crosshair shown while images load.
+<!-- Insert Screenshot of Image Selection Here -->
+
+### 3. Fullscreen View
+
+Users can click the central image to open it in a larger view. The image expands and the navigation elements disappear.
+
+<!-- Insert Screenshot of Fullscreen View Here -->
+
+### 4. Zoom
+
+The gallery supports zooming using the mouse wheel. A zoom slider is also available in the interface on larger screens.
+
+<!-- Insert Screenshot of Zoom Here -->
 
 ---
 
-## Photo gallery
+## Technologies Used
 
-The demo uses 19 Unsplash photos defined in the `assets` array of `script.js`. The 4×4 grid shows the first 16 (tile 1 is top-left, numbered left to right, top to bottom). Thumbnails below are loaded at reduced size.
+- **HTML5** – creates the structure of the gallery.
+- **CSS3** – styles the gallery, creates the grid layout, transitions, animations, and responsive interface.
+- **JavaScript** – handles image loading, navigation, image selection, keyboard controls, and zoom functionality.
+- **Unsplash** – provides the images used in the gallery.
 
-<table>
-  <tr>
-    <td align="center"><img src="https://images.unsplash.com/photo-1793947543881-76f8c674c7fa?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 1"><br>Tile 1</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1685431243104-177e1b200093?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 2"><br>Tile 2</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1665070762562-8473fe13d094?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 3"><br>Tile 3</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1690408624639-a0155cf37f6c?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 4"><br>Tile 4</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://images.unsplash.com/photo-1475568002931-69635cbf7b2d?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 5"><br>Tile 5</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1616330757416-b8452c9bd317?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 6"><br>Tile 6 (selected on load)</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1504858130122-1ba6197df62d?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 7"><br>Tile 7</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1596627116762-bb01a46c233b?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 8"><br>Tile 8</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://plus.unsplash.com/premium_photo-1675975678518-211eaf77366e?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 9"><br>Tile 9</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1545472956-099c7a1a53a6?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 10"><br>Tile 10</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1649339791599-e4335f71965c?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 11"><br>Tile 11</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1529154036614-a60975f5c760?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 12"><br>Tile 12</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://images.unsplash.com/photo-1665070762562-8473fe13d094?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 13"><br>Tile 13 (same photo as tile 3)</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1656572089849-7e9897e28af0?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 14"><br>Tile 14</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1480548004877-593316be2bd5?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 15"><br>Tile 15</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1573419020762-3af44eae75cf?q=80&w=400&auto=format&fit=crop" width="200" alt="Tile 16"><br>Tile 16</td>
-  </tr>
-</table>
+## Project Structure
 
-Extra photos in the array (not displayed by the 4×4 grid):
+```text
+project/
+│
+├── index.html
+├── style.css
+└── script.js
+```
 
-<table>
-  <tr>
-    <td align="center"><img src="https://images.unsplash.com/photo-1553449077-635dd3a2c74c?q=80&w=400&auto=format&fit=crop" width="200" alt="Spare 17"><br>Spare 17</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1662809864034-576ecf05be2d?q=80&w=400&auto=format&fit=crop" width="200" alt="Spare 18"><br>Spare 18</td>
-    <td align="center"><img src="https://images.unsplash.com/photo-1678819339196-65a16f9b1eab?q=80&w=400&auto=format&fit=crop" width="200" alt="Spare 19"><br>Spare 19</td>
-  </tr>
-</table>
+### index.html
+
+The HTML file contains the main structure of the application.
+
+It includes:
+
+- The image grid.
+- The mini-map.
+- The fullscreen button.
+- The close button.
+- The zoom slider.
+- The loading animation elements.
+
+### style.css
+
+The CSS file controls the visual appearance of the project.
+
+It includes:
+
+- Grid layout.
+- Dark background.
+- Image styles.
+- Transitions and animations.
+- Zoom transformations.
+- Fullscreen styles.
+- Responsive design.
+- Accessibility styles.
+
+### script.js
+
+The JavaScript file controls the interactive behavior of the gallery.
+
+It includes:
+
+- Loading images.
+- Selecting images.
+- Moving through the grid.
+- Keyboard navigation.
+- Zoom functionality.
+- Fullscreen mode.
+- Event listeners.
+- Animation state management.
+
+---
+
+## How to Run the Project
+
+1. Download or clone the repository.
+2. Make sure all three files are in the same folder.
+3. Open `index.html` in your browser.
+4. Wait for the images to load.
+5. Use the mouse or keyboard to interact with the gallery.
+
+No installation is required.
+
+---
+
+## How the Project Works
+
+### 1. Loading Images
+
+The JavaScript code stores image URLs in an array called `assets`.
+
+The application creates image elements dynamically using the JavaScript `Image()` constructor.
+
+Each image is loaded and added to a corresponding grid element.
+
+When all images are loaded, the application adds the `loaded` class to the document, allowing the gallery to display its final state.
+
+### 2. Selecting an Image
+
+When a user clicks an image, the `handleSelection()` function is called.
+
+The function checks whether an animation is currently running. If no transition is active, it calls `makeSelection()`.
+
+The `makeSelection()` function:
+
+1. Removes the `selected` class from the previous image.
+2. Removes the selected class from the corresponding mini-map cell.
+3. Identifies the new selected image.
+4. Adds the `selected` class to the new image.
+5. Updates the image position in the grid.
+6. Moves the gallery to the selected image.
+
+CSS transitions make the movement smooth.
+
+### 3. Moving Through the Grid
+
+The gallery uses a 4×4 grid.
+
+The JavaScript stores the current position using the `coords` object:
+
+```javascript
+let coords = {
+    x: 0,
+    y: 0
+};
+```
+
+- `x` represents the horizontal position.
+- `y` represents the vertical position.
+
+The `panningTo()` function calculates the position of an image in the grid.
+
+The `translateCanvas()` function updates CSS variables used to move the gallery.
+
+The gallery moves using the CSS `transform` property.
+
+### 4. Keyboard Navigation
+
+The application supports keyboard navigation.
+
+The `handleKeyboard()` function listens for keyboard events.
+
+Users can use:
+
+- **Arrow Left** – move left.
+- **Arrow Right** – move right.
+- **Arrow Up** – move up.
+- **Arrow Down** – move down.
+- **Enter** – open or close the image view.
+
+The function calculates the new coordinates and selects the corresponding image.
+
+The `clamp()` function prevents the coordinates from going outside the grid boundaries.
+
+### 5. Zoom Functionality
+
+The gallery supports zooming in and out.
+
+The zoom is controlled using the CSS variable `--zoom`.
+
+The `handleZoom()` function updates the zoom value when the slider is changed.
+
+The `handleZoomFromWheel()` function allows users to zoom using the mouse wheel.
+
+The `clamp()` function limits the zoom value between the minimum and maximum values.
+
+### 6. Fullscreen View
+
+The fullscreen functionality is implemented using the `handleOpenImage()` function.
+
+When the user clicks the central image:
+
+1. The `open` class is added to the document root.
+2. The gallery changes its scale.
+3. The selected image becomes larger.
+4. The mini-map and other controls become hidden.
+5. The close button becomes visible.
+
+When the user clicks the close button, the `open` class is removed and the gallery returns to its previous view.
+
+### 7. Mini-Map
+
+The mini-map displays a smaller representation of the image grid.
+
+It helps users understand their current position within the gallery.
+
+When an image is selected, the corresponding mini-map cell receives the `selected` class.
+
+Users can also click a cell in the mini-map to navigate to another image.
+
+### 8. CSS Animations and Transitions
+
+The project uses CSS transitions to create smooth movement and visual effects.
+
+Examples include:
+
+- Moving the image grid.
+- Changing image opacity.
+- Zooming in and out.
+- Opening and closing the fullscreen view.
+- Loading animations.
+
+The CSS variables and transition timing functions help make the interface more dynamic.
+
+### 9. Responsive Design
+
+The project uses viewport dimensions and CSS media queries to adapt the interface to different screen sizes.
+
+The gallery uses:
+
+```css
+--size: min(100vw, 100vh);
+```
+
+This makes the image size depend on the smaller dimension of the viewport.
+
+On smaller screens, some additional controls, such as the mini-map and zoom interface, are hidden to simplify the interface.
+
+---
+
+## Main JavaScript Functions
+
+| Function | Purpose |
+|---|---|
+| `init()` | Initializes the gallery and its event listeners. |
+| `clamp()` | Restricts a value within a minimum and maximum range. |
+| `index()` | Finds the index of an element among its siblings. |
+| `translateCanvas()` | Updates the grid movement using CSS variables. |
+| `panningTo()` | Calculates the position of the selected image. |
+| `makeSelection()` | Changes the currently selected image. |
+| `handleSelection()` | Handles image selection clicks. |
+| `handleOpenImage()` | Opens or closes the enlarged image view. |
+| `handleZoom()` | Updates zoom using the slider. |
+| `handleZoomFromWheel()` | Updates zoom using the mouse wheel. |
+| `handleKeyboard()` | Handles keyboard navigation. |
+| `handleLoad()` | Loads images into the gallery. |
+| `addEvents()` | Adds event listeners. |
+| `removeEvents()` | Removes event listeners during transitions. |
 
 ---
 
 ## Features
 
-- **4×4 grid canvas**: 16 square tiles with rounded corners; the selected tile is fully opaque, the others are dimmed to 25%.
-- **Animated panning**: the canvas slides to the chosen tile using CSS custom properties (`--x`, `--y`) and CSS transitions.
-- **Mini-map**: a small 4×4 map in the bottom-right corner shows the current tile and lets you jump to any other tile.
-- **Expand / close**: open the selected image full size, then close it with the **close** button.
-- **Keyboard navigation**: arrow keys move between tiles, `Enter` expands or collapses the image.
-- **Wheel zoom**: scroll the mouse wheel to zoom the canvas between `0.375` and `0.75`.
-- **Loading state**: the viewport stays hidden until all images have loaded.
-- **Accessibility**: the expand button has a visually hidden label.
+- 4×4 image grid.
+- Dynamic image loading.
+- Image selection.
+- Mini-map navigation.
+- Keyboard controls.
+- Mouse-wheel zoom.
+- Zoom slider.
+- Fullscreen image view.
+- Smooth animations.
+- Responsive interface.
+- Minimalistic dark design.
 
----
+## Conclusion
 
-## Project structure
+This project demonstrates how HTML, CSS, and JavaScript can be combined to create an interactive and visually appealing image gallery.
 
-```
-.
-├── index.html          # Markup: viewport, canvas grid, mini-map, controls
-├── style.css           # Layout, transitions, grid, mini-map, zoom UI
-├── script.js           # Image loading, selection, panning, zoom, keyboard
-└── docs/
-    └── screenshots/    # Images used by this README
-```
+HTML provides the structure, CSS creates the design and animations, and JavaScript controls the interactions and navigation.
 
----
-
-## Getting started
-
-No build step or dependencies are required.
-
-1. Put `index.html`, `style.css` and `script.js` in the same folder.
-2. Open `index.html` in a modern browser, or serve the folder locally:
-
-   ```bash
-   # Python 3
-   python -m http.server 8000
-   # then open http://localhost:8000
-   ```
-
-An internet connection is required because the demo images are loaded from Unsplash.
-
----
-
-## Controls
-
-| Action | Input |
-| --- | --- |
-| Select a tile | Click a tile on the canvas or on the mini-map |
-| Move between tiles | Arrow keys (`←` `↑` `→` `↓`) |
-| Expand / collapse image | `Enter`, click the center frame, or click **close** |
-| Zoom canvas | Mouse wheel |
-
-Input is ignored while a transition is running, which prevents overlapping animations.
-
----
-
-## How it works
-
-### 1. Page structure
-
-`index.html` has three main layers:
-
-| Element | Role |
-| --- | --- |
-| `.viewport` | Full-screen wrapper that is scaled with `scale3d(var(--zoom), …)`. This is what zooms. |
-| `.canvas` | A CSS grid of 16 square `<div>` tiles. This is what moves (panning). |
-| `.map` | A 16-cell mini-map that mirrors the canvas tiles one to one. |
-
-On top of these sit the overlay controls: `.focus` (the clickable center frame), `.back` (the **close** button), `.zoom-container` (a hidden slider) and `.mas` (the center crosshair, which also acts as the loading spinner).
-
-### 2. Startup sequence
-
-```
-DOMContentLoaded ─▶ init()
-                     ├─ cache DOM nodes, read --gridSize, set scale = min zoom
-                     ├─ addEvents()          (keyboard, canvas click, map click)
-                     └─ window "load" ─▶ handleLoad()
-                                          ├─ panningTo(selected tile)
-                                          ├─ create an <img> per tile from assets[i]
-                                          └─ when all images loaded
-                                             └─ after 1s: <html class="loaded">
-```
-
-- The initially selected tile is the one with `class="selected"` in the HTML (tile 6, index 5).
-- Each image URL gets its `w=` and `h=` parameters rewritten to about 1.5× the smaller screen side, so image size roughly matches the display.
-- While loading, the viewport is hidden (`opacity: 0`). When every image has loaded, `html` gets the class `loaded`, and the viewport fades in.
-
-### 3. Selecting a tile and panning
-
-Every tile has an index `i` from 0 to 15. The index is converted into grid coordinates:
-
-```
-x = i % gridSize
-y = floor(i / gridSize)
-```
-
-`script.js` writes them into CSS variables on `.canvas`:
-
-```js
-canvas.style.setProperty("--x", coords.x);
-canvas.style.setProperty("--y", coords.y);
-```
-
-CSS then shifts the canvas by exactly one tile (plus gap) per step:
-
-```css
-transform: translate3d(
-  calc((-1 * var(--size) * var(--x)) - (var(--gap) * var(--x))),
-  calc((-1 * var(--size) * var(--y)) - (var(--gap) * var(--y))),
-  0
-);
-transition: transform 0.9s var(--ease-in-out);
-```
-
-So JavaScript only sets two numbers, and the browser does the animation. `makeSelection()` also moves the `selected` class on both the canvas tile and the matching mini-map cell.
-
-### 4. Input locking during animations
-
-Panning and zooming are CSS transitions, so the script listens to `transitionrun`, `transitionstart` and `transitionend` on `.canvas` and `.viewport`:
-
-- While a transition runs, `stateTransition.state` is `true`, and every handler returns early.
-- On the canvas, event listeners are removed during the transition and added back after it ends.
-- The `panning` class on `<body>` sets `pointer-events: none` on all children, so clicks cannot interfere with the animation.
-
-### 5. Zoom
-
-- `--zoom` on `.viewport` controls the scale (`0.375` to `0.75`, starting at `0.375`).
-- The wheel handler adds `deltaY * -0.1` to `scale`, clamps it, and updates both `--zoom` and the hidden range input.
-- The visible vertical slider exists but is turned off with `display: none`.
-
-### 6. Expanding an image
-
-`handleOpenImage()` toggles the class `open` on `<html>`. CSS reacts to it:
-
-| Element | Normal | With `.open` |
-| --- | --- | --- |
-| `.viewport` | `scale3d(0.375)` | `scale3d(1)` |
-| selected tile image | `scale3d(2)` (cropped, zoomed in) | `scale3d(1)` |
-| `.map-container`, `.focus-container`, `.zoom-container`, `.mas` | visible | `opacity: 0` |
-| `.back` (**close** button) | hidden | visible and clickable |
-
-The selected tile fills the screen because the viewport is scaled to 1 and each tile is `min(100vw, 100vh)` square.
-
-### 7. Keyboard
-
-`handleKeyboard()` reads `keyCode`: 37/38/39/40 for the arrows and 13 for `Enter`. Arrow keys change the coordinates, which are clamped to `0…gridSize - 1`, so the selection stops at the grid edges instead of wrapping. The new index is `y * gridSize + x`.
-
----
-
-## Customization
-
-### Change the images
-
-Edit the `assets` array in `script.js`. Each entry maps to the tile with the same index. URLs with `w=` and `h=` parameters are resized at load time to match the screen.
-
-### Change the grid size
-
-1. Update `--gridSize` in `:root` in `style.css`.
-2. Make sure `.canvas` and `.map` in `index.html` each contain `gridSize × gridSize` child `<div>` elements.
-3. Make sure `assets` has at least that many entries.
-
-### Change the look
-
-Tile gap, radius, colors and easing curves are defined in `style.css` (`--gap`, `--ease-in`, `--ease-out`, `--ease-in-out`, `border-radius`, and so on).
-
----
-
-## Known limitations
-
-- The mini-map is hidden on screens narrower than `1200px`.
-- The vertical zoom slider exists in the markup but is hidden; zoom works through the mouse wheel only.
-- The `assets` array has 19 URLs, but only the first 16 are used by the 4×4 grid, and tile 13 repeats the photo from tile 3.
-- There is no touch or pinch-to-zoom support.
-- Demo images depend on external hosting; if one fails to load, the loading state may never finish.
-- The URL of tile 15 in `script.js` ends with a stray `v` after `%3D`. It is removed in the gallery above and worth fixing in the code.
-- Small typos in the source: `<spa>` instead of `<span>` in `index.html`, `.pannig` in `style.css`, and `position: fcxed` in `style.css`.
-
----
-
-## Browser support
-
-Requires a modern browser with support for CSS custom properties, CSS grid, `transform: translate3d` / `scale3d`, and `backdrop-filter` (for the blurred mini-map and button backgrounds).
-
----
-
-## License and credits
-
-- Code: original author Giovanni Antonio. No license specified; add one (for example MIT) before publishing.
-- Photos: provided by [Unsplash](https://unsplash.com) under the Unsplash License. Credit the individual photographers if you publish the project.
+The project helped demonstrate the use of DOM manipulation, event listeners, arrays, functions, CSS variables, transitions, and keyboard event handling.
